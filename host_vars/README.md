@@ -1,5 +1,3 @@
 # Host Variables
 
-This folder stores variables for individual servers.
-
-Each host can have its own configuration.
+Fictional host-specific variables live in [inventory/host_vars](../inventory/host_vars).

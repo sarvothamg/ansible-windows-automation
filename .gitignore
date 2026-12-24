@@ -1,0 +1,6 @@
+.env
+.env.*
+*.retry
+*.log
+vault-password*
+.venv/

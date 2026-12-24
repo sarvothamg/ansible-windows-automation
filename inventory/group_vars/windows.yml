@@ -1,0 +1,8 @@
+---
+ansible_connection: winrm
+ansible_port: 5986
+ansible_winrm_transport: ntlm
+ansible_winrm_server_cert_validation: validate
+ansible_user: "{{ lookup('ansible.builtin.env', 'LAB_WINRM_USER') }}"
+ansible_password: "{{ lookup('ansible.builtin.env', 'LAB_WINRM_PASSWORD') }}"
+hostname_message: Windows Hostname
