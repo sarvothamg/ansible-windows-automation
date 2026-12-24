@@ -2,6 +2,8 @@
 
 Personal lab examples for Windows Server administration with Ansible and WinRM. Hostnames use fictional example.com addresses; never run against employer infrastructure.
 
+See [docs/architecture.md](docs/architecture.md) for the WinRM execution, TLS validation, approval gate, and offline CI architecture diagram.
+
 ## Setup and syntax checks
 
 From the repository root, in a Linux/WSL controller:
