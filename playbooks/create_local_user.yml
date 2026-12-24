@@ -1,14 +1,29 @@
 ---
 - name: Create Local Windows User
   hosts: windows
-  gather_facts: yes
+  gather_facts: false
+
+  pre_tasks:
+    - name: Require explicit lab change approval
+      ansible.builtin.assert:
+        that:
+          - lab_change_approved | default(false) | bool
+        fail_msg: Explicit lab approval required. Use only an authorized personal lab.
 
   tasks:
 
+    - name: Require a lab user password
+      ansible.builtin.assert:
+        that:
+          - lookup('ansible.builtin.env', 'LAB_LOCAL_USER_PASSWORD') | length > 0
+        fail_msg: Set LAB_LOCAL_USER_PASSWORD in your local environment.
+      no_log: true
+
     - name: Create Local User
+      no_log: true
       ansible.windows.win_user:
         name: demo_user
-        password: "P@ssw0rd123!"
+        password: "{{ lookup('ansible.builtin.env', 'LAB_LOCAL_USER_PASSWORD') }}"
         state: present
         groups:
           - Users

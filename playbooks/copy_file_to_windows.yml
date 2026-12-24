@@ -1,13 +1,25 @@
 ---
 - name: Copy File to Windows Server
   hosts: windows
-  gather_facts: yes
+  gather_facts: false
+
+  pre_tasks:
+    - name: Require explicit lab change approval
+      ansible.builtin.assert:
+        that:
+          - lab_change_approved | default(false) | bool
+        fail_msg: Explicit lab approval required. Use only an authorized personal lab.
 
   tasks:
 
+    - name: Ensure destination directory exists
+      ansible.windows.win_file:
+        path: C:\Temp
+        state: directory
+
     - name: Copy file to C drive
       ansible.windows.win_copy:
-        src: files/sample.txt
+        src: "{{ playbook_dir }}/../files/sample.txt"
         dest: C:\Temp\sample.txt
 
     - name: Display Result

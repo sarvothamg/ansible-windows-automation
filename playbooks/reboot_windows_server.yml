@@ -1,7 +1,14 @@
 ---
 - name: Reboot Windows Server
   hosts: windows
-  gather_facts: yes
+  gather_facts: false
+
+  pre_tasks:
+    - name: Require explicit lab change approval
+      ansible.builtin.assert:
+        that:
+          - lab_change_approved | default(false) | bool
+        fail_msg: Explicit lab approval required. Use only an authorized personal lab.
 
   tasks:
 
